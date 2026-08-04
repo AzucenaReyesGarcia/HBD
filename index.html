@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Cumple 💙</title>
+
+<style>
+
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(
+        135deg,
+        #F3FAFF,
+        #E3F2FD,
+        #D6ECFF,
+        #EDF7FF
+    );
+
+    overflow-x:hidden;
+    min-height:100vh;
+    padding:30px 15px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* =========================
+   FONDO ANIMADO
+========================= */
+
+.background-decoration{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+}
+
+/* Corazones flotando */
+
+.heart{
+    position:fixed;
+    bottom:-40px;
+    animation:floatHeart linear forwards;
+    opacity:.8;
+    pointer-events:none;
+    user-select:none;
+    z-index:2;
+}
+
+@keyframes floatHeart{
+
+    0%{
+        transform:translateY(0) rotate(0deg) scale(.7);
+        opacity:0;
+    }
+
+    15%{
+        opacity:.8;
+    }
+
+    100%{
+        transform:translateY(-120vh) rotate(360deg) scale(1.2);
+        opacity:0;
+    }
+}
+
+/* Estrellas */
+
+.star{
+    position:fixed;
+    color:#8EC5FF;
+    pointer-events:none;
+    user-select:none;
+    animation:twinkle linear forwards;
+    z-index:1;
+}
+
+@keyframes twinkle{
+
+    0%{
+        opacity:0;
+        transform:scale(.3) rotate(0deg);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.3) rotate(180deg);
+    }
+
+    100%{
+        opacity:0;
+        transform:scale(.3) rotate(360deg);
+    }
+}
+
+/* Pétalos */
+
+.petal{
+    position:fixed;
+    top:-40px;
+    pointer-events:none;
+    user-select:none;
+    animation:fallPetal linear forwards;
+    z-index:1;
+}
+
+@keyframes fallPetal{
+
+    0%{
+        transform:translateY(-40px) translateX(0) rotate(0deg);
+        opacity:0;
+    }
+
+    10%{
+        opacity:.8;
+    }
+
+    50%{
+        transform:translateY(50vh) translateX(45px) rotate(180deg);
+    }
+
+    100%{
+        transform:translateY(115vh) translateX(-35px) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Brillos */
+
+.sparkle{
+    position:fixed;
+    width:5px;
+    height:5px;
+    background:white;
+    border-radius:50%;
+    pointer-events:none;
+    animation:sparkleAnimation linear forwards;
+
+    box-shadow:
+        0 0 7px white,
+        0 0 13px #8EC5FF,
+        0 0 18px #CFE8FF;
+
+    z-index:1;
+}
+
+@keyframes sparkleAnimation{
+
+    0%{
+        opacity:0;
+        transform:scale(0);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.8);
+    }
+
+    100%{
+        opacity:0;
+        transform:scale(0);
+    }
+}
+
+/* =========================
+   TARJETA PRINCIPAL
+========================= */
+
+.card{
+    width:92%;
+    max-width:900px;
+    min-height:620px;
+
+    background:rgba(255,255,255,.96);
+    border-radius:30px;
+    padding:45px;
+
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    z-index:10;
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.15),
+        0 0 35px rgba(142,197,255,.25);
+
+    animation:cardEntry 1.2s ease;
+}
+
+@keyframes cardEntry{
+
+    from{
+        opacity:0;
+        transform:translateY(40px) scale(.96);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    width:260px;
+    height:260px;
+    background:#CFE8FF;
+    border-radius:50%;
+    top:-120px;
+    left:-120px;
+    opacity:.6;
+    z-index:-1;
+}
+
+.card::after{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    background:#DFF5FF;
+    border-radius:50%;
+    bottom:-100px;
+    right:-100px;
+    opacity:.7;
+    z-index:-1;
+}
+
+/* Línea brillante superior */
+
+.shine-line{
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:60%;
+    height:4px;
+
+    background:linear-gradient(
+        90deg,
+        transparent,
+        #8EC5FF,
+        white,
+        #8EC5FF,
+        transparent
+    );
+
+    animation:moveShine 4s linear infinite;
+}
+
+@keyframes moveShine{
+
+    from{
+        left:-100%;
+    }
+
+    to{
+        left:150%;
+    }
+}
+
+/* =========================
+   PORTADA
+========================= */
+
+#cover{
+    min-height:520px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    animation:aparecer 1s ease;
+}
+
+.main-icon{
+    font-size:70px;
+    margin-bottom:15px;
+    animation:heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.12);
+    }
+}
+
+h1{
+    color:#5B93D3;
+    font-size:44px;
+    margin-bottom:15px;
+
+    text-shadow:
+        0 3px 8px rgba(91,147,211,.2);
+}
+
+h2{
+    color:#7CAFE6;
+    margin-bottom:20px;
+    font-size:28px;
+}
+
+.cover-text{
+    color:#7F8C99;
+    font-size:18px;
+    margin-bottom:30px;
+}
+
+button{
+    background:#8EC5FF;
+    color:white;
+    border:none;
+    border-radius:50px;
+    padding:15px 35px;
+
+    font-size:18px;
+    cursor:pointer;
+    transition:.3s;
+
+    box-shadow:
+        0 8px 18px rgba(0,0,0,.15),
+        0 0 18px rgba(142,197,255,.35);
+}
+
+button:hover{
+    background:#6CAFEF;
+    transform:scale(1.05);
+}
+
+button:active{
+    transform:scale(.97);
+}
+
+/* =========================
+   CUENTA REGRESIVA
+========================= */
+
+#countdownScreen{
+    display:none;
+    min-height:520px;
+
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    animation:aparecer .6s ease;
+}
+
+.countdown-title{
+    color:#7CAFE6;
+    font-size:24px;
+    margin-bottom:25px;
+}
+
+#countdownNumber{
+    font-size:120px;
+    color:#5B93D3;
+    font-weight:bold;
+
+    text-shadow:
+        0 0 15px #CFE8FF,
+        0 0 30px #8EC5FF;
+
+    animation:countPulse 1s infinite;
+}
+
+@keyframes countPulse{
+
+    0%{
+        transform:scale(.7);
+        opacity:.4;
+    }
+
+    50%{
+        transform:scale(1.1);
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(.7);
+        opacity:.4;
+    }
+}
+
+/* =========================
+   LIBRO
+========================= */
+
+#book{
+    display:none;
+    width:100%;
+    animation:aparecer 1s ease;
+}
+
+.book-header{
+    margin-bottom:25px;
+}
+
+.book-title{
+    color:#5B93D3;
+    font-size:32px;
+    margin-bottom:8px;
+}
+
+.book-subtitle{
+    color:#7CAFE6;
+    font-size:17px;
+}
+
+.book-container{
+    position:relative;
+    min-height:450px;
+    perspective:1200px;
+}
+
+/* Páginas */
+
+.page{
+    display:none;
+    min-height:450px;
+
+    padding:35px 38px;
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(207,232,255,.28),
+            rgba(255,255,255,.95) 9%,
+            white 50%,
+            rgba(223,245,255,.30) 100%
+        );
+
+    border:1px solid rgba(142,197,255,.28);
+
+    box-shadow:
+        inset 12px 0 25px rgba(91,147,211,.08),
+        0 10px 25px rgba(0,0,0,.08);
+
+    text-align:left;
+    color:#4A4A4A;
+    line-height:2;
+    font-size:18px;
+
+    position:relative;
+    overflow:hidden;
+}
+
+.page.active{
+    display:block;
+    animation:turnPage .75s ease;
+}
+
+@keyframes turnPage{
+
+    from{
+        opacity:0;
+        transform:rotateY(-14deg) translateX(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:rotateY(0deg) translateX(0);
+    }
+}
+
+.page::before{
+    content:"";
+    position:absolute;
+    top:0;
+    bottom:0;
+    left:22px;
+    width:2px;
+    background:#CFE8FF;
+    opacity:.8;
+}
+
+.page h3{
+    text-align:center;
+    color:#5B93D3;
+    font-size:27px;
+    margin-bottom:25px;
+}
+
+.page p{
+    margin-bottom:18px;
+    min-height:25px;
+}
+
+.page-decoration{
+    text-align:center;
+    font-size:25px;
+    margin:10px 0 20px;
+}
+
+/* Cursor de máquina de escribir */
+
+.typing::after{
+    content:"|";
+    color:#5B93D3;
+    animation:blink .7s infinite;
+}
+
+.typing.finished::after{
+    display:none;
+}
+
+@keyframes blink{
+
+    0%,50%{
+        opacity:1;
+    }
+
+    51%,100%{
+        opacity:0;
+    }
+}
+
+/* =========================
+   GALERÍA
+========================= */
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+    margin-top:15px;
+}
+
+.photo{
+    position:relative;
+    height:210px;
+    overflow:hidden;
+
+    border-radius:20px;
+    border:5px solid white;
+
+    background:#E3F2FD;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.13),
+        0 0 15px rgba(142,197,255,.2);
+
+    transition:.35s;
+}
+
+.photo:hover{
+    transform:translateY(-7px) rotate(-1deg);
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+/* Texto por si aún no agregas foto */
+
+.photo-placeholder{
+    width:100%;
+    height:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    color:#7CAFE6;
+    font-size:16px;
+    text-align:center;
+    padding:15px;
+}
+
+.photo-placeholder span{
+    font-size:45px;
+    margin-bottom:10px;
+}
+
+/* =========================
+   PÁGINA FINAL
+========================= */
+
+.final-page{
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.final-page.active{
+    display:flex;
+}
+
+.final-message{
+    text-align:center;
+    font-size:30px;
+    color:#5B93D3;
+    margin-top:25px;
+    font-weight:bold;
+    animation:heartbeat 1.8s infinite;
+}
+
+.final-heart{
+    font-size:75px;
+    margin:20px 0;
+    animation:heartbeat 1.4s infinite;
+}
+
+/* =========================
+   CONTROLES DEL LIBRO
+========================= */
+
+.controls{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-top:25px;
+}
+
+.control-button{
+    padding:12px 24px;
+    font-size:16px;
+}
+
+.control-button:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+    transform:none;
+}
+
+#pageIndicator{
+    color:#7F8C99;
+    font-size:15px;
+}
+
+/* =========================
+   BOTÓN DE MÚSICA
+========================= */
+
+#musicButton{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+
+    width:52px;
+    height:52px;
+    padding:0;
+
+    border-radius:50%;
+    z-index:30;
+
+    display:none;
+    align-items:center;
+    justify-content:center;
+
+    font-size:22px;
+}
+
+/* Reproductor oculto */
+
+#youtubePlayer{
+    position:fixed;
+    width:1px;
+    height:1px;
+    opacity:0;
+    pointer-events:none;
+    bottom:0;
+    left:0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    margin-top:30px;
+    color:#7F8C99;
+    font-size:14px;
+}
+
+/* =========================
+   ANIMACIONES GENERALES
+========================= */
+
+@keyframes aparecer{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   DISEÑO PARA CELULAR
+========================= */
+
+@media(max-width:600px){
+
+    body{
+        padding:12px;
+        align-items:flex-start;
+    }
+
+    .card{
+        width:100%;
+        padding:27px 18px;
+        border-radius:24px;
+        min-height:600px;
+    }
+
+    h1{
+        font-size:33px;
+    }
+
+    h2{
+        font-size:23px;
+    }
+
+    .main-icon{
+        font-size:57px;
+    }
+
+    #countdownNumber{
+        font-size:90px;
+    }
+
+    .book-title{
+        font-size:26px;
+    }
+
+    .page{
+        padding:30px 22px 30px 32px;
+        font-size:16.5px;
+        line-height:1.9;
+        min-height:480px;
+    }
+
+    .page h3{
+        font-size:23px;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .photo{
+        height:230px;
+    }
+
+    .controls{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    #pageIndicator{
+        order:-1;
+        width:100%;
+        margin-bottom:5px;
+    }
+
+    .control-button{
+        padding:11px 20px;
+        font-size:15px;
+    }
+
+    #musicButton{
+        right:12px;
+        bottom:12px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Elementos decorativos del fondo -->
+
+<div class="background-decoration"></div>
+
+<!-- Música de YouTube -->
+
+<iframe
+    id="youtubePlayer"
+    title="Música de fondo"
+    allow="autoplay; encrypted-media"
+    src="">
+</iframe>
+
+<!-- Botón para pausar o reproducir música -->
+
+<button id="musicButton" onclick="cambiarMusica()" title="Pausar o reproducir música">
+    🎵
+</button>
+
+<!-- Tarjeta principal -->
+
+<div class="card">
+
+    <div class="shine-line"></div>
+
+    <!-- =========================
+         PORTADA
+    ========================== -->
+
+    <div id="cover">
+
+        <div class="main-icon">🎂</div>
+
+        <h1>Feliz Cumple</h1>
+
+        <h2>Mi Amor 💙</h2>
+
+        <p class="cover-text">
+            Preparé algo muy especial para ti...
+        </p>
+
+        <button id="openButton" onclick="iniciarSorpresa()">
+            Abrir mi carta 💌
+        </button>
+
+    </div>
+
+    <!-- =========================
+         CUENTA REGRESIVA
+    ========================== -->
+
+    <div id="countdownScreen">
+
+        <p class="countdown-title">
+            Tu sorpresa comienza en...
+        </p>
+
+        <div id="countdownNumber">3</div>
+
+    </div>
+
+    <!-- =========================
+         LIBRO
+    ========================== -->
+
+    <div id="book">
+
+        <div class="book-header">
+
+            <h2 class="book-title">
+                Una carta especialmente para ti
+            </h2>
+
+            <p class="book-subtitle">
+                Lee cada página con mucho cariño 💙
+            </p>
+
+        </div>
+
+        <div class="book-container">
+
+            <!-- PÁGINA 1 -->
+
+            <section class="page active">
+
+                <h3>Para ti 💌</h3>
+
+                <div class="page-decoration">🩵 ✨ 🩵</div>
+
+                <p class="typing">
+                    Mi cielo...
+                </p>
+
+                <p class="typing">
+                    Hoy es un día muy especial porque las personas que te queremos celebramos un año <br>
+                    más de tu vida, y yo no podía dejar pasar la oportunidad de decirte lo mucho que deseo que seas <br>
+                    inmensamente feliz. Pero para mí también es celebrar la existencia de una persona increíble que ha sabido ganarse un lugar muy <br>
+                    especial en mi corazón.
+                </p>
+
+            </section>
+
+            <!-- PÁGINA 2 -->
+
+            <section class="page">
+
+                <h3>Mis deseos para ti ✨</h3>
+
+                <div class="page-decoration">⭐ 💙 ⭐</div>
+
+                <p class="typing">
+                    Quiero que este nuevo año llegue lleno de bendiciones, salud, alegrías, muchísimas oportunidades y <br>
+                    momentos que te hagan sentir orgulloso de todo lo que eres y de todo lo que lograrás. Deseo que cada uno de tus sueños <br>
+                    encuentre el camino para hacerse realidad y que nunca te falten motivos para sonreír. Corazón, deseo que <br>
+                    siempre tengas la fuerza para seguir adelante, que nunca dejes de creer en ti y que cada paso que des te acerque <br>
+                    a todo aquello que anhelas.
+                </p>
+
+            </section>
+
+            <!-- PÁGINA 3 -->
+
+            <section class="page">
+
+                <h3>Lo especial que eres 💙</h3>
+
+                <div class="page-decoration">🤍 🩵 🤍</div>
+
+                <p class="typing">
+                    Eres una personita maravillosa y mereces todo lo bonito que la vida pueda ofrecerte. Mi vida, gracias por ser alguien <br>
+                    tan especial para mí. Aunque las palabras nunca serán suficientes para expresar todo lo que siento, quiero que <br>
+                    sepas que ocupas un lugar muy importante en mi corazón. Deseo verte feliz hoy y siempre, cumpliendo cada una de <br>
+                    tus metas y disfrutando de todas las cosas bonitas que lleguen a tu vida.
+                </p>
+
+            </section>
+
+            <!-- PÁGINA 4 -->
+
+            <section class="page">
+
+                <h3>Nunca lo olvides 🌟</h3>
+
+                <div class="page-decoration">✨ 💫 ✨</div>
+
+                <p class="typing">
+                    Espero que disfrutes muchísimo este cumpleaños, que recibas muchos abrazos, muchas sonrisas y todo el cariño que mereces.Confío en que <br>
+                    vienen cosas maravillosas para ti porque tienes un corazón enorme y una luz muy especial. Nunca olvides lo <br>
+                    increíble que eres, lo mucho que vales y lo orgullosa que me siento de ti. Sigue siendo esa persona noble, fuerte y auténtica que 
+                    tanto admiro.
+                </p>
+
+            </section>
+
+            <!-- PÁGINA 5: GALERÍA -->
+
+            <section class="page">
+
+                <h3>Nuestros recuerdos 📸</h3>
+
+                <p style="text-align:center; color:#7CAFE6;">
+                    Algunos momentos especiales que guardo con mucho cariño.
+                </p>
+
+                <div class="gallery">
+
+                    <!--
+                    PARA AGREGAR UNA FOTO:
+
+                    Borra el div "photo-placeholder"
+                    y coloca dentro de "photo":
+
+                    <img src="LINK_DE_TU_FOTO" alt="Nuestro recuerdo">
+                    -->
+
+                    <div class="photo">
+
+                        <div class="photo-placeholder">
+                            <span>📷</span>
+                            Agrega aquí el link de tu primera foto
+                        </div>
+
+                    </div>
+
+                    <div class="photo">
+
+                        <div class="photo-placeholder">
+                            <span>📷</span>
+                            Agrega aquí el link de tu segunda foto
+                        </div>
+
+                    </div>
+
+                    <div class="photo">
+
+                        <div class="photo-placeholder">
+                            <span>📷</span>
+                            Agrega aquí el link de tu tercera foto
+                        </div>
+
+                    </div>
+
+                    <div class="photo">
+
+                        <div class="photo-placeholder">
+                            <span>📷</span>
+                            Agrega aquí el link de tu cuarta foto
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- PÁGINA 6 -->
+
+            <section class="page">
+
+                <h3>Feliz cumpleaños 🎂</h3>
+
+                <div class="page-decoration">🎉 🩵 🎉</div>
+
+                <p class="typing">
+                    Disfruta cada instante, celebra mucho y nunca dejes de creer en ti.
+                </p>
+
+                <p class="typing">
+                    Feliz cumpleaños, mi amor.
+                </p>
+
+                <p class="typing">
+                    Feliz cumpleaños, corazón.
+                </p>
+
+                <p class="typing">
+                    Feliz cumpleaños, mi vida.
+                </p>
+
+            </section>
+
+            <!-- PÁGINA FINAL -->
+
+            <section class="page final-page">
+
+                <div class="final-heart">💙</div>
+
+                <h3>Especialmente para ti</h3>
+
+                <p class="typing" style="text-align:center;">
+                    Feliz cumpleaños, mi niño. 💙
+                </p>
+
+                <p class="typing" style="text-align:center;">
+                    Y, por si hoy nadie te lo dice las veces suficientes, aquí va una más: qué bonito es que hayas nacido.
+                </p>
+
+                <div class="final-message">
+                    💙 Te amoo muchísimo. 💙
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- CONTROLES -->
+
+        <div class="controls">
+
+            <button
+                class="control-button"
+                id="previousButton"
+                onclick="cambiarPagina(-1)"
+                disabled>
+
+                ← Anterior
+
+            </button>
+
+            <span id="pageIndicator">
+                Página 1 de 7
+            </span>
+
+            <button
+                class="control-button"
+                id="nextButton"
+                onclick="cambiarPagina(1)">
+
+                Siguiente →
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <footer>
+        Con mucho cariño, especialmente para ti. ✨
+    </footer>
+
+</div>
+
+<script>
+
+/* =========================
+   VARIABLES PRINCIPALES
+========================= */
+
+let currentPage = 0;
+let musicPlaying = false;
+
+const pages = document.querySelectorAll(".page");
+const previousButton = document.getElementById("previousButton");
+const nextButton = document.getElementById("nextButton");
+const pageIndicator = document.getElementById("pageIndicator");
+
+/* Enlace de tu canción */
+
+const youtubeVideoId = "HpphFd_mzXE";
+
+/* =========================
+   INICIAR LA SORPRESA
+========================= */
+
+function iniciarSorpresa(){
+
+    const cover = document.getElementById("cover");
+    const countdownScreen = document.getElementById("countdownScreen");
+    const openButton = document.getElementById("openButton");
+
+    /* El botón desaparece */
+
+    openButton.style.display = "none";
+
+    /* Iniciar música */
+
+    iniciarMusica();
+
+    /* Ocultar portada y mostrar cuenta regresiva */
+
+    cover.style.display = "none";
+    countdownScreen.style.display = "flex";
+
+    let number = 3;
+
+    const countdownNumber = document.getElementById("countdownNumber");
+
+    countdownNumber.textContent = number;
+
+    const countdownInterval = setInterval(()=>{
+
+        number--;
+
+        if(number > 0){
+
+            countdownNumber.textContent = number;
+
+        }else{
+
+            clearInterval(countdownInterval);
+
+            countdownNumber.textContent = "💙";
+
+            setTimeout(()=>{
+
+                countdownScreen.style.display = "none";
+
+                document.getElementById("book").style.display = "block";
+
+                mostrarPagina(0);
+
+            },1000);
+
+        }
+
+    },1000);
+}
+
+/* =========================
+   MÚSICA DE YOUTUBE
+========================= */
+
+function iniciarMusica(){
+
+    const player = document.getElementById("youtubePlayer");
+    const musicButton = document.getElementById("musicButton");
+
+    player.src =
+        "https://www.youtube.com/embed/" +
+        youtubeVideoId +
+        "?autoplay=1" +
+        "&loop=1" +
+        "&playlist=" + youtubeVideoId +
+        "&controls=0" +
+        "&rel=0" +
+        "&modestbranding=1";
+
+    musicPlaying = true;
+
+    musicButton.style.display = "flex";
+    musicButton.textContent = "🔊";
+}
+
+function cambiarMusica(){
+
+    const player = document.getElementById("youtubePlayer");
+    const musicButton = document.getElementById("musicButton");
+
+    if(musicPlaying){
+
+        player.src = "";
+        musicPlaying = false;
+        musicButton.textContent = "🔇";
+
+    }else{
+
+        player.src =
+            "https://www.youtube.com/embed/" +
+            youtubeVideoId +
+            "?autoplay=1" +
+            "&loop=1" +
+            "&playlist=" + youtubeVideoId +
+            "&controls=0" +
+            "&rel=0" +
+            "&modestbranding=1";
+
+        musicPlaying = true;
+        musicButton.textContent = "🔊";
+    }
+}
+
+/* =========================
+   CAMBIAR PÁGINAS
+========================= */
+
+function cambiarPagina(direction){
+
+    const newPage = currentPage + direction;
+
+    if(newPage < 0 || newPage >= pages.length){
+        return;
+    }
+
+    currentPage = newPage;
+
+    mostrarPagina(currentPage);
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+function mostrarPagina(index){
+
+    pages.forEach((page,pageIndex)=>{
+
+        page.classList.toggle("active",pageIndex === index);
+
+    });
+
+    previousButton.disabled = index === 0;
+    nextButton.disabled = index === pages.length - 1;
+
+    if(index === pages.length - 1){
+
+        nextButton.textContent = "Final 💙";
+
+    }else{
+
+        nextButton.textContent = "Siguiente →";
+    }
+
+    pageIndicator.textContent =
+        "Página " +
+        (index + 1) +
+        " de " +
+        pages.length;
+
+    escribirPagina(pages[index]);
+}
+
+/* =========================
+   EFECTO MÁQUINA DE ESCRIBIR
+========================= */
+
+async function escribirPagina(page){
+
+    /*
+    Si la página ya fue escrita una vez,
+    no vuelve a repetir la animación.
+    */
+
+    if(page.dataset.written === "true"){
+        return;
+    }
+
+    const texts = page.querySelectorAll(".typing");
+
+    for(const element of texts){
+
+        const originalText = element.textContent.trim();
+
+        element.textContent = "";
+        element.classList.add("typing");
+        element.classList.remove("finished");
+
+        await escribirTexto(element,originalText,20);
+
+        element.classList.add("finished");
+
+        await esperar(250);
+    }
+
+    page.dataset.written = "true";
+}
+
+function escribirTexto(element,text,speed){
+
+    return new Promise(resolve=>{
+
+        let index = 0;
+
+        const interval = setInterval(()=>{
+
+            element.textContent += text.charAt(index);
+
+            index++;
+
+            if(index >= text.length){
+
+                clearInterval(interval);
+                resolve();
+            }
+
+        },speed);
+
+    });
+}
+
+function esperar(time){
+
+    return new Promise(resolve=>{
+
+        setTimeout(resolve,time);
+
+    });
+}
+
+/* =========================
+   CORAZONES FLOTANDO
+========================= */
+
+function crearCorazon(){
+
+    const heart = document.createElement("div");
+
+    const hearts = ["🩵","💙","🤍"];
+
+    heart.classList.add("heart");
+
+    heart.textContent =
+        hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+    heart.style.fontSize =
+        17 + Math.random() * 20 + "px";
+
+    heart.style.animationDuration =
+        6 + Math.random() * 5 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+
+        heart.remove();
+
+    },11000);
+}
+
+/* =========================
+   ESTRELLAS
+========================= */
+
+function crearEstrella(){
+
+    const star = document.createElement("div");
+
+    const stars = ["✦","✧","✨","⋆"];
+
+    star.classList.add("star");
+
+    star.textContent =
+        stars[Math.floor(Math.random() * stars.length)];
+
+    star.style.left =
+        Math.random() * 100 + "vw";
+
+    star.style.top =
+        Math.random() * 100 + "vh";
+
+    star.style.fontSize =
+        10 + Math.random() * 18 + "px";
+
+    star.style.animationDuration =
+        2 + Math.random() * 3 + "s";
+
+    document.body.appendChild(star);
+
+    setTimeout(()=>{
+
+        star.remove();
+
+    },5000);
+}
+
+/* =========================
+   PÉTALOS
+========================= */
+
+function crearPetalo(){
+
+    const petal = document.createElement("div");
+
+    const petals = ["🩵","🤍","❀"];
+
+    petal.classList.add("petal");
+
+    petal.textContent =
+        petals[Math.floor(Math.random() * petals.length)];
+
+    petal.style.left =
+        Math.random() * 100 + "vw";
+
+    petal.style.fontSize =
+        12 + Math.random() * 13 + "px";
+
+    petal.style.animationDuration =
+        7 + Math.random() * 5 + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(()=>{
+
+        petal.remove();
+
+    },12000);
+}
+
+/* =========================
+   DESTELLOS
+========================= */
+
+function crearDestello(){
+
+    const sparkle = document.createElement("div");
+
+    sparkle.classList.add("sparkle");
+
+    sparkle.style.left =
+        Math.random() * 100 + "vw";
+
+    sparkle.style.top =
+        Math.random() * 100 + "vh";
+
+    sparkle.style.animationDuration =
+        1.5 + Math.random() * 2 + "s";
+
+    document.body.appendChild(sparkle);
+
+    setTimeout(()=>{
+
+        sparkle.remove();
+
+    },4000);
+}
+
+/* Crear decoraciones continuamente */
+
+setInterval(crearCorazon,550);
+setInterval(crearEstrella,700);
+setInterval(crearPetalo,1200);
+setInterval(crearDestello,450);
+
+</script>
+
+</body>
+
+</html>
